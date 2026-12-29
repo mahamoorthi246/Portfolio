@@ -15,10 +15,15 @@ import { SectionHeading } from './SectionHeading';
 
 const EMAIL_SUBJECT = 'Portfolio Contact – Maha Moorthi';
 const EMAIL_BODY =
-  'Hi Maha Moorthi,\n\nI came across your AI Engineer portfolio and would like to connect regarding:\n\n\nBest regards,';
+  'Hi Maha Moorthi,\n\nI came across your AI Engineer portfolio and would like to connect regarding:\n\nBest regards,';
 const MAILTO_HREF = `mailto:${PERSONAL.email}?subject=${encodeURIComponent(
   EMAIL_SUBJECT
 )}&body=${encodeURIComponent(EMAIL_BODY)}`;
+const GMAIL_COMPOSE_HREF = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+  PERSONAL.email
+)}&su=${encodeURIComponent(EMAIL_SUBJECT)}&body=${encodeURIComponent(
+  EMAIL_BODY
+)}`;
 
 const CONTACT_CARDS = [
   {
@@ -127,8 +132,10 @@ export function Contact() {
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <a
-              href={MAILTO_HREF}
-              aria-label="Send an email to Maha Moorthi using your default email application"
+              href={GMAIL_COMPOSE_HREF}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Compose an email to Maha Moorthi in Gmail"
               className="btn-primary inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold"
             >
               <Send className="h-4 w-4" />
