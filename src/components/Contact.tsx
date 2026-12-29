@@ -10,28 +10,16 @@ import {
   Mail,
   Send,
 } from 'lucide-react';
-import { PERSONAL } from '../data/portfolio';
+import { GMAIL_COMPOSE_HREF, PERSONAL } from '../data/portfolio';
 import { SectionHeading } from './SectionHeading';
-
-const EMAIL_SUBJECT = 'Portfolio Contact – Maha Moorthi';
-const EMAIL_BODY =
-  'Hi Maha Moorthi,\n\nI came across your AI Engineer portfolio and would like to connect regarding:\n\nBest regards,';
-const MAILTO_HREF = `mailto:${PERSONAL.email}?subject=${encodeURIComponent(
-  EMAIL_SUBJECT
-)}&body=${encodeURIComponent(EMAIL_BODY)}`;
-const GMAIL_COMPOSE_HREF = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
-  PERSONAL.email
-)}&su=${encodeURIComponent(EMAIL_SUBJECT)}&body=${encodeURIComponent(
-  EMAIL_BODY
-)}`;
 
 const CONTACT_CARDS = [
   {
     label: 'Email',
     value: PERSONAL.email,
-    href: MAILTO_HREF,
+    href: GMAIL_COMPOSE_HREF,
     icon: Mail,
-    external: false,
+    external: true,
   },
   {
     label: 'GitHub',
@@ -65,7 +53,7 @@ export function Contact() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.location.href = MAILTO_HREF;
+      window.open(GMAIL_COMPOSE_HREF, '_blank', 'noopener,noreferrer');
     }
   };
 

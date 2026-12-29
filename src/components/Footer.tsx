@@ -1,5 +1,5 @@
 import { ArrowUp, Code2, Github, Linkedin, Mail } from 'lucide-react';
-import { PERSONAL } from '../data/portfolio';
+import { GMAIL_COMPOSE_HREF, PERSONAL } from '../data/portfolio';
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -24,7 +24,7 @@ export function Footer() {
             { label: 'GitHub', href: PERSONAL.socials.github, icon: Github, external: true },
             { label: 'LinkedIn', href: PERSONAL.socials.linkedin, icon: Linkedin, external: true },
             { label: 'LeetCode', href: PERSONAL.socials.leetcode, icon: Code2, external: true },
-            { label: 'Email', href: `mailto:${PERSONAL.email}`, icon: Mail, external: false },
+            { label: 'Email', href: GMAIL_COMPOSE_HREF, icon: Mail, external: true },
           ].map(({ label, href, icon: Icon, external }) => (
             <a
               key={label}

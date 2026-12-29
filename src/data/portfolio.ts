@@ -18,6 +18,15 @@ export const PERSONAL = {
   },
 } as const;
 
+const EMAIL_SUBJECT = 'Portfolio Contact – Maha Moorthi';
+const EMAIL_BODY =
+  'Hi Maha Moorthi,\n\nI came across your AI Engineer portfolio and would like to connect regarding:\n\nBest regards,';
+export const GMAIL_COMPOSE_HREF = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+  PERSONAL.email
+)}&su=${encodeURIComponent(EMAIL_SUBJECT)}&body=${encodeURIComponent(
+  EMAIL_BODY
+)}`;
+
 export const NAV_LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Interests', href: '#interests' },
